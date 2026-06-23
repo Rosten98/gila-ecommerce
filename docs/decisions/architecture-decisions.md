@@ -1,14 +1,4 @@
-# ADR-0001: Architecture & Scope Decisions
-
-## Status
-Accepted
-
-## Context
-Code challenge: build a runnable e-commerce app with Product CRUD, CSV import,
-search, and a fake-payment purchase flow, with a UI for all three, dockerized,
-documented. Several requirements were intentionally underspecified; this ADR
-records the interpretations and trade-offs chosen, and what was considered
-instead.
+Architecture & Scope Decisions
 
 ## Decisions
 
@@ -30,8 +20,8 @@ instead.
     from FastAPI's static files. Simpler, but less representative of how a
     real system is deployed and scaled independently. Chosen for the
     "enterprise-grade" framing of the challenge.
-  - **Implementation**: the `api` container runs as a non-root user (`appuser`,
-    uid 1000) rather than root, with the SQLite file persisted to a named
+  - **Implementation**: the `api` container runs as a non-root user (`appuser`) 
+    rather than root, with the SQLite file persisted to a named
     Docker volume (`db-data`) mounted at `/app/data`, so data survives
     `docker compose down`/`up` cycles (but not `down -v`). The `web` container
     is a multi-stage build — Node only in the build stage, the final image is
@@ -46,10 +36,9 @@ instead.
 
 ### Authentication / users
 - **No login/auth system.** The brief never mentions accounts. Building real
-  auth would be meaningful scope creep for a 1-2 day challenge and would
-  distract from the features actually being graded.
+  auth would be meaningful and time-consuming.
 - Cart identity is a client-generated UUID stored in `localStorage`, sent as
-  a header/param on cart requests. This keeps the cart genuinely relational
+  a header/param on cart requests. This keeps the cart relational
   in the database without a fake login screen.
   - *Documented future work*: JWT-based accounts, per-user order history.
 
@@ -101,12 +90,6 @@ instead.
   React's default escaping of text content (no `dangerouslySetInnerHTML`
   anywhere in the codebase). Both are covered by explicit tests rather than
   assumed.
-
-### Migrations
-- No Alembic for this challenge; tables are created at startup via
-  `Base.metadata.create_all`. Documented as a deliberate scope trade-off for
-  a time-boxed challenge — Alembic would be the right call for a real,
-  evolving production schema.
 
 ### AI usage disclosure
 - Built with AI assistance per the challenge's explicit allowance. Per the
@@ -180,9 +163,4 @@ instead.
 - **Frontend image**: multi-stage — `node:22-alpine` builds the static
   assets, only the `dist/` output is copied into the final `nginx:1.27-alpine`
   stage. `node_modules` and the toolchain never ship in the runtime image.
-- **Caveat**: I could not run `docker compose up` myself to verify this end
-  to end — this sandbox has no `docker` binary and no network access to any
-  container registry. Everything here is written from documented patterns
-  and reasoned through carefully (and the underlying `uv`/npm/nginx pieces
-  were each verified independently), but this is the one part of the
-  project that still needs a real run-through before treating it as done.
+

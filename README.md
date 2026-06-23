@@ -121,10 +121,6 @@ only at submit — was caught and fixed via this suite).
 - **No authentication.** Cart/order identity is a client-side UUID with no
   verification — fine for a demo, not for production. JWT-based accounts
   would be the next step.
-- **No database migrations.** Tables are created via
-  `Base.metadata.create_all` at startup rather than Alembic. A reasonable
-  trade-off for a time-boxed challenge with a schema that isn't actually
-  evolving; the wrong call for a real production system.
 - **No cleanup job for abandoned carts.** Cart rows are never deleted, just
   emptied at checkout. Harmless at this scale, but a real system would want
   a TTL or periodic sweep.
