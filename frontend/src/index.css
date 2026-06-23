@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-paper: #eef0ec;
+  --color-surface: #ffffff;
+  --color-ink: #20262b;
+  --color-muted: #6e7676;
+  --color-line: #d8dcd6;
+  --color-accent: #1f6f50;
+  --color-accent-dark: #16523a;
+  --color-warn: #b8862b;
+  --color-danger: #a23b3b;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+* {
+  border-color: var(--color-line);
+}
